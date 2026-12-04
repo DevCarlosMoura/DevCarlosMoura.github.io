@@ -1,121 +1,134 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carlos Eduardo Moura Pinheiro | Portfólio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de Carlos Moura, desenvolvedor em formação com foco em back-end, APIs REST e automação.">
+  <meta name="theme-color" content="#0c111c">
+  <title>Carlos Moura | Portfólio de desenvolvimento</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="project-readmes.js" defer></script>
+  <script src="projects.js" defer></script>
 </head>
 <body>
-
-        <header>
-            <div class="profile-container">
-                <img src="img/fotoooo.jpeg" alt="Foto de Carlos Moura" class="profile-img">
-            </div>
-
-            <h1>Carlos Eduardo Moura Pinheiro</h1>
-            <p>Full Stack Developer | Back-End Specialist | Java | Python | APIs | Automations</p>
-            
-            <nav>
-                <a href="#sobre">Sobre</a>
-                <a href="#projetos">Projetos</a>
-                <a href="mailto:dev.carlosmoura@gmail.com">Contato</a>
-                <a href="https://wa.me/5511988487479" target="_blank">WhatsApp</a>
-                <a href="#certificados">Certificados</a>
-                <a href="https://www.linkedin.com/in/carlos-eduardo-moura-pinheiro-60a1ba169/" target="_blank">Linkedln</a>
-            </nav>
-        </header>
-
-        <section id="sobre">
-            <div class="sobre-content">
-                <h2>Sobre Mim</h2>
-                <p>
-                    Olá! Sou o <strong>Carlos Moura</strong>, tenho 24 anos e sou graduando em <strong>Ciência da Computação</strong>. 
-                    Atualmente, foco minha especialização em <strong>Java e Python</strong>, desenvolvendo automações eficientes e sistemas robustos. 
-                </p>
-                <p>
-                    Sou apaixonado por transformar ideias complexas em código limpo e funcional, sempre buscando inovação e excelência em cada projeto que desenvolvo.
-                </p>
-            </div>
-        </section>
-
-        <section id="certificados">
-    <h2><i class="fas fa-certificate"></i> Formação e Certificações</h2>
-    <div class="certificados-grid">
-        <div class="cert-item">
-            <i class="fab fa-java"></i>
-            <div>
-                <h3>Formação Java Especialista</h3>
-                <p>DIO / Santander</p>
-                <a href="certificados/heranca.pdf" target="_blank">Ver Certificado</a>
-                <a href="certificados/lambda.pdf" target="_blank">Ver Certificado</a>
-            </div>
-        </div>
-
-        <div class="cert-item">
-            <i class="fas fa-code"></i>
-            <div>
-                <h3>Lógica de Programação</h3>
-                <p>DIO</p>
-                <a href="certificados/logica-programacao.pdf" target="_blank">Ver Certificado</a>
-            </div>
-        </div>
-
-        </div>
-</section>
-
-        <section id="projetos">
-            <h2>Meus Projetos (Atualizados via GitHub)</h2>
-            <div id="repo-list" class="grid-projetos">
-                <p>Carregando projetos incríveis...</p>
-            </div>
-        </section>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><span aria-hidden="true">CM</span> Carlos Moura</a>
+      <nav aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <a href="https://github.com/DevCarlosMoura" class="nav-github">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
+  </header>
 
-<script>
-    const username = 'DevCarlosMoura';
-    const repoContainer = document.getElementById('repo-list');
+  <main id="conteudo">
+    <section class="wrap hero" id="inicio" aria-labelledby="nome">
+      <div class="hero-copy">
+        <p class="specialty">Back-end · APIs REST · Automação</p>
+        <h1 id="nome">Carlos Moura</h1>
+        <p class="hero-summary">Desenvolvo APIs, integrações e ferramentas para rotinas operacionais. Estudo Ciência da Computação e trabalho com Java, Python e Node.js.</p>
+        <div class="actions">
+          <a class="button primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://www.linkedin.com/in/carlos-eduardo-moura-pinheiro-60a1ba169/">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="img/fotoooo.jpeg" alt="Carlos Moura" width="520" height="520" fetchpriority="high">
+      </figure>
+    </section>
 
-    async function fetchRepos() {
-        try {
-            const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
-            
-            if (!response.ok) throw new Error('Falha na rede');
-            
-            const repos = await response.json();
-            repoContainer.innerHTML = ''; 
+    <section class="wrap section" id="projetos" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos selecionados</h2>
+      <div class="projects">
+        <article class="project project-wide" data-repo="shift-handover" data-branch="main">
+          <div class="project-detail">
+            <p class="type">Operações e integrações</p>
+            <h3>Passagem de Turno</h3>
+            <p>Organiza registros entre equipes com formulários, rascunhos e histórico. As integrações trazem chamados do Jira Cloud e permitem compartilhar o resumo pelo Google Chat.</p>
+            <ul class="tech" aria-label="Tecnologias">
+              <li data-language>JavaScript</li><li>Node.js</li><li>Jira Cloud</li><li>Google Chat</li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/shift-handover">Ver código <span aria-hidden="true">↗</span></a>
+            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/shift-handover#readme">Ler README <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
 
-            repos.forEach(repo => {
-                const lang = repo.language ? repo.language.toLowerCase() : "";
-                const isJavaOrPython = lang === "java" || lang === "python";
-                const isNotSiteRepo = repo.name.toLowerCase() !== `${username.toLowerCase()}.github.io`;
+        <article class="project" data-repo="Orion-ms-triage-profile" data-branch="main">
+          <p class="type">Microsserviço de logística</p>
+          <h3>Orion Triage System</h3>
+          <p>API de perfis de triagem para devoluções e reestoque. Centraliza checklists, pontos de inspeção e instruções de reembalagem.</p>
+          <ul class="tech" aria-label="Tecnologias">
+            <li data-language>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li>
+          </ul>
+          <div class="project-actions">
+            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/Orion-ms-triage-profile">Ver código <span aria-hidden="true">↗</span></a>
+            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/Orion-ms-triage-profile#readme">Ler README <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
 
-                if (!repo.fork && isNotSiteRepo && isJavaOrPython) {
-                    const card = `
-                        <div class="card">
-                            <h3>${repo.name.replace(/-/g, ' ')}</h3>
-                            <p>${repo.description || "Projeto focado em soluções robustas com " + repo.language + "."}</p>
-                            <span>Linguagem: ${repo.language}</span>
-                            <br>
-                            <a href="${repo.html_url}" target="_blank">Ver Repositório →</a>
-                        </div>
-                    `;
-                    repoContainer.innerHTML += card;
-                }
-            });
+        <article class="project" data-repo="Back-endProjectDevOps-Teach-Management-System" data-branch="main">
+          <p class="type">Aplicação full stack</p>
+          <h3>Gestão de Professores</h3>
+          <p>Sistema acadêmico para cadastro e gestão de docentes, com autenticação, interface em React e API documentada em Swagger.</p>
+          <ul class="tech" aria-label="Tecnologias">
+            <li data-language>TypeScript</li><li>React</li><li>Express</li><li>Docker</li>
+          </ul>
+          <div class="project-actions">
+            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System">Ver código <span aria-hidden="true">↗</span></a>
+            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System#readme">Ler README <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-            if (repoContainer.innerHTML === '') {
-                repoContainer.innerHTML = '<p>Nenhum projeto Java ou Python encontrado publicamente.</p>';
-            }
+    <section class="wrap section about" id="sobre" aria-labelledby="titulo-sobre">
+      <div>
+        <h2 id="titulo-sobre">Sobre mim</h2>
+        <p>Sou graduando em Ciência da Computação na UniAnchieta. Minha experiência em suporte de TI orienta os projetos que desenvolvo, principalmente automações, integrações e ferramentas para organizar operações.</p>
+      </div>
+      <div>
+        <h2>Formação e certificações</h2>
+        <ul class="courses">
+          <li><span>Ciência da Computação</span><small>UniAnchieta</small></li>
+          <li><span>Formação Java Especialista</span><small>DIO / Santander</small>
+            <a href="certificados/heranca.pdf">Herança</a><a href="certificados/lambda.pdf">Lambda</a>
+          </li>
+          <li><span>Lógica de Programação</span><small>DIO</small>
+            <a href="certificados/logica-programacao.pdf">Ver certificado</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-        } catch (error) {
-            console.error(error);
-            repoContainer.innerHTML = '<p>Erro ao conectar com o GitHub. Tente atualizar a página (F5).</p>';
-        }
-    }
+  <footer id="contato">
+    <div class="wrap footer-row">
+      <div><h2>Contato</h2><p>Carlos Eduardo Moura Pinheiro · São Paulo, SP</p></div>
+      <nav aria-label="Contato">
+        <a href="mailto:dev.carlosmoura@gmail.com">E-mail</a>
+        <a href="https://www.linkedin.com/in/carlos-eduardo-moura-pinheiro-60a1ba169/">LinkedIn</a>
+        <a href="https://wa.me/5511988487479">WhatsApp</a>
+        <a href="https://github.com/DevCarlosMoura">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 
-    fetchRepos();
-</script>
+  <dialog id="readme-dialog" aria-labelledby="readme-title">
+    <div class="readme-header">
+      <div>
+        <p class="type">Documentação</p>
+        <h2 id="readme-title"></h2>
+        <p id="readme-status" role="status"></p>
+      </div>
+      <form method="dialog"><button class="button secondary" autofocus>Fechar</button></form>
+    </div>
+    <div id="readme-content" class="readme-content"></div>
+    <div class="readme-footer"><a class="text-link" id="readme-original" target="_blank" rel="noopener noreferrer">Abrir no GitHub <span aria-hidden="true">↗</span></a></div>
+  </dialog>
 </body>
 </html>

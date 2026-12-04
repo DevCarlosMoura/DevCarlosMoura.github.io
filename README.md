@@ -1,6 +1,6 @@
 # Portfólio de Carlos Moura
 
-Site estático no GitHub Pages. Apresenta uma seleção de projetos, formação e links de contato.
+Site estático no GitHub Pages. Apresenta quatro projetos em andamento, formação e links de contato.
 
 ## Executar localmente
 
@@ -8,4 +8,4 @@ Abra `index.html` no navegador ou sirva a raiz do repositório com `python -m ht
 
 ## Atualizar a seleção
 
-Edite os cartões em `index.html` e a cópia da documentação em `project-readmes.js`. O GitHub fornece a linguagem principal e a versão atual do README para os repositórios selecionados. Em caso de indisponibilidade, o site mantém o catálogo e apresenta a cópia incluída na publicação. Os links diretos para os repositórios continuam disponíveis.
+Edite os cartões em `index.html`, incluindo o estado de cada projeto. Atualize a cópia offline do README em `project-readmes.js` junto com mudanças na seleção. O GitHub fornece a linguagem principal e a versão atual do README para os repositórios selecionados. Em caso de indisponibilidade, o site mantém o catálogo e apresenta a cópia incluída na publicação.

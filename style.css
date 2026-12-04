@@ -6,7 +6,7 @@
   --text: #f0f5ff;
   --muted: #b7c5da;
   --accent: #86dcff;
-  --max: 1120px;
+  --page-gutter: clamp(16px, 2.15vw, 42px);
   font-family: 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
   background: var(--surface);
@@ -19,7 +19,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 img { display: block; max-width: 100%; }
 h1, h2, h3, p, figure { margin: 0; }
 section[id], footer[id] { scroll-margin-top: 1.5rem; }
-.wrap { width: min(var(--max), calc(100% - 3rem)); margin-inline: auto; }
+.wrap { margin-inline: var(--page-gutter); }
 .skip { position: absolute; top: 0.7rem; left: 0.7rem; z-index: 2; padding: .4rem .7rem; background: var(--panel); transform: translateY(-160%); }
 .skip:focus { transform: none; }
 .site-header { border-bottom: 1px solid #243044; }
@@ -91,13 +91,15 @@ dialog::backdrop { background: #050912cc; }
 .readme-content blockquote { margin-left: 0; padding-left: .8rem; border-left: 3px solid var(--line); color: var(--muted); }
 .readme-footer { padding: .85rem clamp(1rem, 4vw, 1.75rem); border-top: 1px solid var(--line); }
 
+@media (min-width: 96rem) {
+  .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @media (max-width: 790px) {
-  .wrap { width: calc(100% - 2.5rem); }
   .hero { grid-template-columns: minmax(0, 1fr) clamp(118px, 24vw, 170px); gap: 1rem; }
 }
 
 @media (max-width: 560px) {
-  .wrap { width: calc(100% - 2rem); }
   .bar, .footer-row { align-items: flex-start; flex-direction: column; gap: .8rem; }
   .bar { padding-block: .6rem; }
   .hero { grid-template-columns: minmax(0, 1fr) 66px; gap: .5rem; align-items: start; margin-block: .75rem 1.15rem; }

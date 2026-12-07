@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Carlos Moura, desenvolvedor em formação com foco em back-end, APIs REST e automação.">
+  <meta name="description" content="Portfólio de Carlos Moura com projetos de suporte técnico, desenvolvimento full stack, back-end e APIs REST.">
   <meta name="theme-color" content="#0c111c">
-  <title>Carlos Moura | Portfólio de desenvolvimento</title>
-  <link rel="stylesheet" href="style.css?v=novos-projetos">
+  <title>Carlos Moura | Suporte técnico e desenvolvimento</title>
+  <link rel="stylesheet" href="style.css?v=destaques-suporte">
   <script src="project-readmes.js" defer></script>
   <script src="projects.js" defer></script>
 </head>
@@ -27,9 +27,9 @@
   <main id="conteudo">
     <section class="wrap hero" id="inicio" aria-labelledby="nome">
       <div class="hero-copy">
-        <p class="specialty">Back-end · APIs REST · Automação</p>
+        <p class="specialty">Suporte técnico · Full stack · APIs REST</p>
         <h1 id="nome">Carlos Moura</h1>
-        <p class="hero-summary">Desenvolvo APIs, integrações e ferramentas para rotinas operacionais. Estudo Ciência da Computação e trabalho com Java, Python e Node.js.</p>
+        <p class="hero-summary">Minha experiência em suporte de TI orienta o que desenvolvo. Crio ferramentas para atendimento e operações, além de aplicações web e APIs com Java, JavaScript e Python.</p>
         <div class="actions">
           <a class="button primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="https://www.linkedin.com/in/carlos-eduardo-moura-pinheiro-60a1ba169/">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -40,35 +40,34 @@
       </figure>
     </section>
 
-    <section class="wrap section" id="projetos" aria-labelledby="titulo-projetos">
-      <h2 id="titulo-projetos">Projetos selecionados</h2>
-      <div class="projects">
+    <section class="wrap section" id="projetos" aria-labelledby="titulo-suporte">
+      <h2 id="titulo-suporte">Projetos de suporte técnico</h2>
+      <div class="projects project-support">
         <article class="project" data-repo="shift-handover" data-branch="main">
-          <div class="project-top"><p class="type">Operações e integrações</p><span class="project-status">Em andamento</span></div>
-          <h3>Passagem de Turno</h3>
-          <p>Formulários, rascunhos e histórico de turnos, com integração ao Jira Cloud e ao Google Chat. A versão local também gera PDFs.</p>
+          <div class="project-top"><p class="type">Suporte de TI e automação</p><span class="project-status">Concluído</span></div>
+          <h3>IS Shift Relay · Passagem de Turno</h3>
+          <p>Aplicação para equipes de TI registrarem passagens de turno, consultarem chamados do Jira e acompanharem um painel pessoal. Gera relatórios em PDF e envia resumos ao Google Chat.</p>
           <ul class="tech" aria-label="Tecnologias">
-            <li data-language>JavaScript</li><li>Node.js</li><li>Jira Cloud</li><li>Google Chat</li>
+            <li data-language>JavaScript</li><li>Cloudflare Pages</li><li>Jira Cloud</li><li>Google Chat</li>
           </ul>
           <div class="project-actions">
-            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/shift-handover">Ver código <span aria-hidden="true">↗</span></a>
-            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/shift-handover#readme">Ler README <span aria-hidden="true">→</span></a>
+            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/shift-handover">Ver versão pública <span aria-hidden="true">↗</span></a>
+            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/shift-handover#readme">README da versão pública <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="project" data-repo="Orion-ms-triage-profile" data-branch="main">
-          <div class="project-top"><p class="type">Microsserviço de logística</p><span class="project-status">Em andamento</span></div>
-          <h3>Orion Triage System</h3>
-          <p>API de perfis de triagem para devoluções e reestoque. Centraliza checklists, pontos de inspeção e instruções de reembalagem.</p>
-          <ul class="tech" aria-label="Tecnologias">
-            <li data-language>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li>
-          </ul>
-          <div class="project-actions">
-            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/Orion-ms-triage-profile">Ver código <span aria-hidden="true">↗</span></a>
-            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/Orion-ms-triage-profile#readme">Ler README <span aria-hidden="true">→</span></a>
-          </div>
+        <article class="project">
+          <div class="project-top"><p class="type">Inventário de TI</p><span class="project-status">Protótipo</span></div>
+          <h3>Tech Library</h3>
+          <p>Interface de inventário para localizar equipamentos por serial ou etiqueta, filtrar por área e status e consultar os detalhes de cada ativo durante o atendimento.</p>
+          <ul class="tech" aria-label="Tecnologias"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
         </article>
+      </div>
+    </section>
 
+    <section class="wrap section" id="desenvolvimento" aria-labelledby="titulo-desenvolvimento">
+      <h2 id="titulo-desenvolvimento">Full stack, back-end e APIs</h2>
+      <div class="projects project-development">
         <article class="project" data-repo="Back-endProjectDevOps-Teach-Management-System" data-branch="main">
           <div class="project-top"><p class="type">Aplicação full stack</p><span class="project-status">Em andamento</span></div>
           <h3>Gestão de Professores</h3>
@@ -79,6 +78,19 @@
           <div class="project-actions">
             <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System">Ver código <span aria-hidden="true">↗</span></a>
             <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System#readme">Ler README <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="project" data-repo="Orion-ms-triage-profile" data-branch="main">
+          <div class="project-top"><p class="type">Back-end e API de logística</p><span class="project-status">Em andamento</span></div>
+          <h3>Orion Triage System</h3>
+          <p>Microsserviço de perfis de triagem para devoluções e reestoque. Centraliza checklists, pontos de inspeção e instruções de reembalagem.</p>
+          <ul class="tech" aria-label="Tecnologias">
+            <li data-language>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li>
+          </ul>
+          <div class="project-actions">
+            <a class="text-link" data-repo-link href="https://github.com/DevCarlosMoura/Orion-ms-triage-profile">Ver código <span aria-hidden="true">↗</span></a>
+            <a class="text-link readme-link" data-readme href="https://github.com/DevCarlosMoura/Orion-ms-triage-profile#readme">Ler README <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -95,25 +107,26 @@
           </div>
         </article>
       </div>
-      <div class="projects project-examples">
+    </section>
+
+    <section class="wrap section" id="projetos-web" aria-labelledby="titulo-web">
+      <h2 id="titulo-web">Outros projetos web</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-top"><p class="type">Vitrine de afiliados</p><span class="project-status">Publicado</span></div>
+          <h3>ClearFind</h3>
+          <p>Vitrine de afiliados do Mercado Livre com busca, categorias e guias de compra. A atualização inclui um guia de teclados para FPS e um sitemap para descoberta das páginas.</p>
+          <ul class="tech" aria-label="Tecnologias"><li>JavaScript</li><li>HTML</li><li>Cloudflare Pages</li></ul>
+          <div class="project-actions">
+            <a class="text-link" href="https://clearfind.pages.dev/">Abrir site <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://clearfind.pages.dev/guias/teclados-para-fps/">Ver guia de teclados <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
         <article class="project">
           <div class="project-top"><p class="type">Planejamento de treinos</p><span class="project-status">Protótipo</span></div>
           <h3>FitForma</h3>
           <p>Gera fichas de treino conforme os objetivos e os dias disponíveis. Tem prévia semanal e permite revisar uma ficha importada de um PDF com texto.</p>
           <ul class="tech" aria-label="Tecnologias"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-        </article>
-        <article class="project">
-          <div class="project-top"><p class="type">Inventário de TI</p><span class="project-status">Protótipo</span></div>
-          <h3>Tech Library</h3>
-          <p>Interface para consultar equipamentos de TI, com busca, filtros por área e status e detalhes por equipamento.</p>
-          <ul class="tech" aria-label="Tecnologias"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-        </article>
-        <article class="project">
-          <div class="project-top"><p class="type">Vitrine de produtos</p><span class="project-status">Publicado</span></div>
-          <h3>ClearFind</h3>
-          <p>Vitrine de ofertas com busca, categorias e links de afiliado para as páginas dos produtos.</p>
-          <ul class="tech" aria-label="Tecnologias"><li>JavaScript</li><li>HTML</li><li>Cloudflare Pages</li></ul>
-          <div class="project-actions"><a class="text-link" href="https://clearfind.pages.dev/">Abrir site <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>

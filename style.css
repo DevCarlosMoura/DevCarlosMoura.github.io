@@ -49,8 +49,8 @@ h1 { margin-top: .3rem; font-size: clamp(2.65rem, 6.1vw, 4.5rem); line-height: 1
 .section { padding-bottom: clamp(1.6rem, 3.4vw, 2.4rem); }
 .section h2 { font-size: clamp(1.52rem, 2.5vw, 2rem); line-height: 1.16; letter-spacing: -.035em; margin-bottom: .7rem; }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .72rem; }
-.project-examples { margin-top: .72rem; }
 .project { min-width: 0; display: flex; flex-direction: column; padding: clamp(1rem, 2vw, 1.32rem); border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
+.project-support .project:first-child { border-color: #52718d; background: linear-gradient(120deg, #182c43, #131c2c 70%); }
 .project-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem .7rem; }
 .project-status { display: inline-flex; align-items: center; gap: .38rem; padding: .08rem .48rem; border: 1px solid #456b69; border-radius: .32rem; background: #142d33; color: #b4ebdc; font-size: .73rem; white-space: nowrap; }
 .project-status::before { content: ''; width: .4rem; height: .4rem; border-radius: 50%; background: #79dec4; }
@@ -92,12 +92,8 @@ dialog::backdrop { background: #050912cc; }
 .readme-content blockquote { margin-left: 0; padding-left: .8rem; border-left: 3px solid var(--line); color: var(--muted); }
 .readme-footer { padding: .85rem clamp(1rem, 4vw, 1.75rem); border-top: 1px solid var(--line); }
 
-@media (min-width: 96rem) {
-  .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
 @media (min-width: 65rem) {
-  .project-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-development { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 790px) {

@@ -2,12 +2,13 @@
 
 const owner = 'DevCarlosMoura';
 const api = 'https://api.github.com';
-const cards = document.querySelectorAll('[data-repo]');
+const cards = document.querySelectorAll('[data-repo], [data-readme-local]');
 const dialog = document.querySelector('#readme-dialog');
 const readmeTitle = document.querySelector('#readme-title');
 const readmeStatus = document.querySelector('#readme-status');
 const readmeContent = document.querySelector('#readme-content');
 const readmeOriginal = document.querySelector('#readme-original');
+const readmeFooter = document.querySelector('.readme-footer');
 const readmeCache = new Map();
 const allowed = new Set('A ABBR B BLOCKQUOTE BR CAPTION CODE DD DEL DETAILS DIV DL DT EM H1 H2 H3 H4 H5 H6 HR I IMG KBD LI OL P PRE S SAMP SMALL SPAN STRONG SUB SUMMARY SUP TABLE TBODY TD TH THEAD TR UL'.split(' '));
 const discarded = new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH TEMPLATE FORM INPUT BUTTON LINK META'.split(' '));
@@ -110,18 +111,21 @@ function readmeFromGithub(path) {
 }
 
 function showReadme(card, path) {
-  const repo = card.dataset.repo;
+  const local = card.dataset.readmeLocal;
+  const repo = card.dataset.repo || local;
   const request = Symbol(repo);
-  const snapshot = globalThis.portfolioReadmes?.[repo];
+  const snapshot = globalThis.portfolioReadmes?.[local || repo];
   activeReadme = request;
   readmeTitle.textContent = card.querySelector('h3').textContent;
-  readmeOriginal.href = card.querySelector('[data-readme]').href;
-  readmeStatus.textContent = 'Buscando a versão atual no GitHub.';
+  readmeFooter.hidden = Boolean(local);
+  if (!local) readmeOriginal.href = card.querySelector('[data-readme]').href;
+  readmeStatus.textContent = local ? 'Resumo público do projeto.' : 'Buscando a versão atual no GitHub.';
   readmeContent.replaceChildren();
   if (snapshot) readmeContent.append(renderedReadme(snapshot, repo, card.dataset.branch));
   dialog.showModal();
   dialog.scrollTop = 0;
 
+  if (local) return;
   readmeFromGithub(path).then(html => {
     if (!dialog.open || activeReadme !== request) return;
     readmeContent.replaceChildren(renderedReadme(html, repo, card.dataset.branch));
@@ -133,19 +137,24 @@ function showReadme(card, path) {
 }
 
 for (const card of cards) {
-  const path = `/repos/${owner}/${encodeURIComponent(card.dataset.repo)}`;
-  const language = card.querySelector('[data-language]');
-  fetchGithub(path).then(repository => {
-    if (typeof repository.language === 'string' && repository.language.trim()) {
-      language.textContent = repository.language;
-    }
-    if (typeof repository.default_branch === 'string' && repository.default_branch.trim()) {
-      card.dataset.branch = repository.default_branch;
-    }
-  }).catch(() => {});
+  const repo = card.dataset.repo;
+  const path = repo ? `/repos/${owner}/${encodeURIComponent(repo)}` : null;
+  if (path) {
+    const language = card.querySelector('[data-language]');
+    fetchGithub(path).then(repository => {
+      if (typeof repository.language === 'string' && repository.language.trim()) {
+        language.textContent = repository.language;
+      }
+      if (typeof repository.default_branch === 'string' && repository.default_branch.trim()) {
+        card.dataset.branch = repository.default_branch;
+      }
+    }).catch(() => {});
+  }
 
   if (typeof dialog.showModal === 'function') {
-    card.querySelector('[data-readme]').addEventListener('click', event => {
+    const trigger = card.querySelector('[data-readme]');
+    trigger.hidden = false;
+    trigger.addEventListener('click', event => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       showReadme(card, path);
